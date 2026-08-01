@@ -1,0 +1,353 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Employee Registration";
+}
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<div class="employee-container">
+
+    <div class="form-card">
+
+        <div class="form-header">
+
+            <h2 id="formTitle">
+
+                <i class="fa fa-user-plus"></i>
+                Employee Registration
+
+            </h2>
+
+            <p id="formSubTitle">
+
+                Create new employee account
+
+            </p>
+
+        </div>
+
+        <form id="employeeForm">
+
+            <div class="form-grid">
+
+                <!-- First Name -->
+                <div class="form-group">
+                    <label>First Name</label>
+                    <input type="text" id="FirstName" placeholder="Enter first name" />
+                    <span class="error"></span>
+                </div>
+
+                <!-- Last Name -->
+                <div class="form-group">
+                    <label>Last Name</label>
+                    <input type="text" id="LastName" placeholder="Enter last name" />
+                    <span class="error"></span>
+                </div>
+
+                <!-- Gender -->
+                <div class="form-group">
+                    <label>Gender</label>
+
+                    <select id="Gender">
+                        <option value="">Select Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                        <option>Other</option>
+                    </select>
+
+                    <span class="error"></span>
+                </div>
+
+                <!-- DOB -->
+                @* <div class="form-group">
+                    <label>Date Of Birth</label>
+                    <input type="date" id="DateOfBirth" />
+                    <span class="error"></span>
+                </div> *@
+
+                <div class="form-group">
+                    <label>Date Of Birth</label>
+
+                    <input type="text" id="DateOfBirth" class="form-control" placeholder="dd/mm/yyyy" />
+
+                    <span class="error"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label>Email</label>
+                    <div class="input-wrapper">
+                        <input type="email" id="Email" placeholder="Enter email" />
+                        <span id="emailStatusIcon" class="status-icon"></span>
+                    </div>
+                    <span class="error"></span>
+                </div>
+
+                <!-- Mobile -->
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="MobileNumber" placeholder="Enter Mobile number" maxlength="10" />
+                        <span id="mobileStatusIcon" class="status-icon"></span>
+                    </div>
+                    <span class="error"></span>
+                </div>
+
+                <!-- Address -->
+                <div class="form-group full-width">
+                    <label>Address Line 1</label>
+                    <input type="text" id="AddressLine1" placeholder="Address line 1" />
+                </div>
+
+                <div class="form-group full-width">
+                    <label>Address Line 2</label>
+                    <input type="text" id="AddressLine2" placeholder="Address line 2" />
+                </div>
+                <!-- Country -->
+                <div class="form-group">
+                    <label>Country</label>
+
+                    <select id="Country" onchange="BindState()">
+                        <option value="">Select Country</option>
+                    </select>
+
+                    <span class="error"></span>
+                </div>
+                <!-- State -->
+                <div class="form-group">
+                    <label>State</label>
+
+                    <select id="State" onchange="BindCity()">
+                        <option value="">Select State</option>
+                    </select>
+
+                    <span class="error"></span>
+                </div>
+                <!-- City -->
+                <div class="form-group">
+                    <label>City</label>
+
+                    <select id="City" onchange="">
+                        <option value="">Select City</option>
+                    </select>
+
+                    <span class="error"></span>
+                </div>
+                <!-- Postal -->
+                <div class="form-group">
+                    <label>Postal Code</label>
+
+                    <div class="input-wrapper">
+                        <input type="text" id="PostalCode" placeholder="Postal code" maxlength="6" />
+                        <span id="statusIcon" class="status-icon"></span>
+                    </div>
+                </div>
+
+
+                <!-- Department -->
+                <div class="form-group">
+                    <label>Department</label>
+
+                    <select id="Department" onchange="loadDesignation()">
+                        <option value="">Select Department</option>
+                    </select>
+
+                    <span class="error"></span>
+                </div>
+
+                <!-- Designation -->
+                <div class="form-group">
+                    <label>Designation</label>
+                    <select id="Designation">
+                        <option value="">Select Designation</option>
+                    </select>
+
+                    <span class="error"></span>
+                </div>
+
+                <!-- Salary -->
+                <div class="form-group">
+                    <label>Salary</label>
+                    <input type="number" id="Salary" placeholder="Salary" />
+                </div>
+
+                <!-- Username -->
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="Username" placeholder="Username" />
+                    <span class="error"></span>
+                </div>
+
+                <!-- Password -->
+                @* <div class="form-group">
+                    <label>Password</label>
+
+                    <div class="password-box">
+                        <input type="password"
+                               id="PasswordHash"
+                               placeholder="Password" />
+
+                        <i class="fa fa-eye toggle-password"></i>
+                    </div>
+
+                    <span class="error"></span>
+                </div> *@
+
+                <div class="form-group">
+
+                    <label>Password</label>
+
+                    <div class="password-box">
+
+                        <input type="password"
+                               id="PasswordHash"
+                               placeholder="Password" />
+
+                        <i class="fa fa-eye toggle-password"></i>
+                    </div>
+
+                    <span class="error"></span>
+                </div>
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="form-group">
+
+                    <label>Confirm Password</label>
+
+                    <div class="password-box">
+
+                        <input type="password"
+                               id="ConfirmPassword"
+                               placeholder="Confirm Password" />
+
+                        <i class="fa fa-eye toggle-confirm-password"></i>
+                    </div>
+
+                    <span class="error"></span>
+                </div>
+
+                <!-- PASSWORD WARNING -->
+
+                <div id="passwordWarning" class="password-warning">
+
+                    ⚠ You cannot set or reset password during updation.
+                    Only admin can reset your password.
+
+                </div>
+
+                <!-- PROFILE IMAGE -->
+
+                <div class="form-group full-width">
+
+                    <label>Profile Picture</label>
+
+                    <div class="profile-upload-container">
+
+                        <!-- IMAGE PREVIEW -->
+
+                        <div class="image-preview-box">
+
+                            <img id="profilePreview"
+                                 src="https://cdn-icons-png.flaticon.com/512/149/149071.png"
+                                 alt="Profile Preview" />
+
+                        </div>
+
+                        <!-- BUTTON AREA -->
+
+                        <div class="upload-btn-area">
+
+                            <input type="file"
+                                   id="ProfileImage"
+                                   accept="image/*"
+                                   hidden />
+
+                            <button type="button"
+                                    class="browse-btn"
+                                    id="btnBrowseImage">
+
+                                <i class="fa fa-image"></i>
+                                Browse Image
+
+                            </button>
+
+                            <button type="button"
+                                    class="reset-btn"
+                                    id="btnResetImage">
+
+                                <i class="fa fa-rotate-left"></i>
+                                Reset
+
+                            </button>
+
+                            <p class="upload-note">
+                                JPG, PNG only
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- BUTTON -->
+            <div class="btn-area">
+
+                <!-- SAVE BUTTON -->
+
+                <button type="submit" id="btnSave">
+
+                    <i class="fa fa-save"></i>
+                    Register Employee
+
+                </button>
+
+                <!-- UPDATE BUTTON -->
+
+                <button type="button" id="btnUpdate" style="display:none;">
+
+                    <i class="fa fa-pen"></i>
+                    Update Employee
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- jQuery -->
+@* <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+
+<script src="~/js/addemployee.js"></script>
+<link href="~/css/stylesheet.css" rel="stylesheet" />
+<!-- External JS -->
+*@
+
+
+<!-- jQuery UI CSS -->
+@section Scripts {
+
+    <!-- jQuery UI CSS -->
+    <link rel="stylesheet"
+          href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+    <!-- jQuery UI JS -->
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+
+    <!-- Page JS -->
+    <script src="~/js/addemployee.js"></script>
+}
+<link rel="stylesheet"
+      href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+
+<link href="~/css/stylesheet.css" rel="stylesheet" />

@@ -1,0 +1,116 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<link href="~/css/stylesheet.css" rel="stylesheet" />
+
+<div class="dashboard-container">
+
+    <div class="dashboard-header">
+        <h2>HR Management Dashboard</h2>
+        <p>Welcome Admin 👋</p>
+    </div>
+
+    <div class="stats-container">
+
+        <div class="stat-card blue">
+            <h3>250</h3>
+            <p>Total Employees</p>
+        </div>
+
+        <div class="stat-card green">
+            <h3>220</h3>
+            <p>Active Employees</p>
+        </div>
+
+        <div class="stat-card orange">
+            <h3>15</h3>
+            <p>Departments</p>
+        </div>
+
+        <div class="stat-card red">
+            <h3>8</h3>
+            <p>Pending Leaves</p>
+        </div>
+
+    </div>
+
+    <div class="row-section">
+
+        <div class="dashboard-box">
+            <h4>Today's Attendance</h4>
+
+            <div class="attendance-item">
+                <span>Present</span>
+                <strong>210</strong>
+            </div>
+
+            <div class="attendance-item">
+                <span>Absent</span>
+                <strong>20</strong>
+            </div>
+
+            <div class="attendance-item">
+                <span>On Leave</span>
+                <strong>20</strong>
+            </div>
+
+        </div>
+
+        <div class="dashboard-box">
+            <h4>New Joiners</h4>
+
+            <ul class="employee-list">
+                <li>Rahul Sharma</li>
+                <li>Amit Kumar</li>
+                <li>Priya Singh</li>
+                <li>Neha Gupta</li>
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="dashboard-box">
+        <h4>Recent Employees</h4>
+
+        <table class="employee-table">
+            <thead>
+                <tr>
+                    <th>Employee Id</th>
+                    <th>Name</th>
+                    <th>Department</th>
+                    <th>Designation</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>EMP001</td>
+                    <td>Rahul Sharma</td>
+                    <td>IT</td>
+                    <td>Developer</td>
+                    <td><span class="badge active">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>EMP002</td>
+                    <td>Priya Singh</td>
+                    <td>HR</td>
+                    <td>Manager</td>
+                    <td><span class="badge active">Active</span></td>
+                </tr>
+
+                <tr>
+                    <td>EMP003</td>
+                    <td>Amit Kumar</td>
+                    <td>Finance</td>
+                    <td>Accountant</td>
+                    <td><span class="badge inactive">Inactive</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
