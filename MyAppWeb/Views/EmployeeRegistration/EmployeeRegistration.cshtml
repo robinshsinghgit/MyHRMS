@@ -1,0 +1,139 @@
+﻿@{
+    ViewData["Title"] = "Employee Registration";
+}
+<style>
+    .employee-wizard {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 35px;
+    }
+
+    .wizard-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 120px;
+    }
+
+    .wizard-circle {
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        background: #d1d5db;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    .wizard-title {
+        margin-top: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #6b7280;
+    }
+
+    .wizard-line {
+        flex: 1;
+        height: 3px;
+        background: #d1d5db;
+        margin: 0 10px;
+        margin-bottom: 28px;
+    }
+
+    .wizard-item.active .wizard-circle {
+        background: #0d6efd;
+    }
+
+    .wizard-item.active .wizard-title {
+        color: #0d6efd;
+    }
+
+    .wizard-item.completed .wizard-circle {
+        background: #198754;
+    }
+
+    .wizard-item.completed .wizard-title {
+        color: #198754;
+    }
+</style>
+
+@await Html.PartialAsync("_EmployeeWizard")
+
+<div id="wizardContent">
+
+    <!-- ========================================= -->
+    <!-- Step 1 : Personal Information -->
+    <!-- ========================================= -->
+    <div id="stepPersonalInfo" class="wizard-step">
+
+        @await Html.PartialAsync("PersonalInfo")
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- Step 2 : Employment Information -->
+    <!-- ========================================= -->
+    <div id="stepEmploymentInfo" class="wizard-step" style="display:none;">
+
+        @await Html.PartialAsync("EmploymentInfo")
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- Step 3 : Salary Information -->
+    <!-- ========================================= -->
+    <div id="stepSalaryInfo" class="wizard-step" style="display:none;">
+
+        @await Html.PartialAsync("SalaryInfo")
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- Step 4 : Bank Information -->
+    <!-- ========================================= -->
+    <div id="stepBankInfo" class="wizard-step" style="display:none;">
+
+        @await Html.PartialAsync("BankInfo")
+
+    </div>
+@* 
+    <!-- ========================================= -->
+    <!-- Step 5 : Documents -->
+    <!-- ========================================= -->
+    <div id="stepDocuments" class="wizard-step" style="display:none;">
+
+        @await Html.PartialAsync("Documents")
+
+    </div>
+
+    <!-- ========================================= -->
+    <!-- Step 6 : Review & Submit -->
+    <!-- ========================================= -->
+    <div id="stepReview" class="wizard-step" style="display:none;">
+
+        @await Html.PartialAsync("ReviewSubmit")
+
+    </div> *@
+
+</div>
+
+@section Scripts
+{
+    <script src="~/js/wizard.js"></script>
+
+    <script src="~/js/personal-info.js"></script>
+
+    <script src="~/js/employment-info.js"></script>
+
+    <script src="~/js/salary-info.js"></script>
+
+    <script src="~/js/Bank-info.js"></script>
+
+@*     <script src="~/js/documents.js"></script>
+
+    <script src="~/js/review-submit.js"></script> *@
+}

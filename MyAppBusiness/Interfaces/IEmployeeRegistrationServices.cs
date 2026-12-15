@@ -1,5 +1,4 @@
-﻿using MyAppBusiness.DTOs;
-using MyAppBusiness.DTOs.RequestModel;
+﻿using ModelClassLibrary.RequestModelDTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;

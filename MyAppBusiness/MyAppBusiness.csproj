@@ -7,7 +7,11 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ModelClassLibrary\ModelClassLibrary.csproj" />
     <ProjectReference Include="..\MyAppData\MyAppData.csproj" />
+    <ProjectReference Include="..\RepositoriesClassLibrary\RepositoriesClassLibrary.csproj" />
+    <ProjectReference Include="..\UnitOfWorkClassLibrary\UnitOfWorkClassLibrary.csproj" />
+    <ProjectReference Include="..\UtilityClassLibrary\UtilityClassLibrary.csproj" />
   </ItemGroup>
 
   <ItemGroup>

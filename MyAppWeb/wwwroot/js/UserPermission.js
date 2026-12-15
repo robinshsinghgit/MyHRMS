@@ -96,13 +96,23 @@ $(document).on("click", "#btnSavePermission", function () {
 
     var selectedMainMenus = [];
 
-    $(".main-menu-checkbox:checked").each(function () {
+    //$(".main-menu-checkbox:checked").each(function () {
 
-        selectedMainMenus.push({
-            UserId: employeeId,
-            MainMenuId: parseInt($(this).val())
-        });
+    //    selectedMainMenus.push({
+    //        UserId: employeeId,
+    //        MainMenuId: parseInt($(this).val())
+    //    });
 
+    //});
+    $(".main-menu-checkbox").each(function () {
+
+        if ($(this).prop("checked") || $(this).prop("indeterminate")) {
+
+            selectedMainMenus.push({
+                UserId: employeeId,
+                MainMenuId: parseInt($(this).val())
+            });
+        }
     });
 
     console.log(selectedMenus);

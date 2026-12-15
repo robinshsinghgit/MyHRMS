@@ -7,8 +7,8 @@
     <title>@ViewBag.Title</title>
 
     <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
 
     <style>
         * {
@@ -297,7 +297,7 @@
                         <small>Administrator</small>
                     </div>
 
-                    <a href="/Profile">
+                    <a href="~/EmployeeRegistration/EmployeeProfile">
                         <i class="fa fa-user"></i>
                         View Profile
                     </a>
@@ -323,65 +323,13 @@
     <!-- MAIN -->
     <div class="main-container">
 
-        <!-- LEFT SIDEBAR -->
         <div class="sidebar">
 
             <div class="menu-title">
                 Main Menu List
             </div>
 
-            <!-- Dashboard -->
-            <div class="menu-item" onclick="toggleMenu('dashboardMenu')">
-
-                <span>
-                    <i class="fa fa-chart-line"></i>
-                    Dashboard
-                </span>
-
-                <i class="fa fa-angle-down"></i>
-
-            </div>
-
-            <div class="submenu" id="dashboardMenu">
-                <a href="#">Overview</a>
-                <a href="#">Reports</a>
-                <a href="#">Analytics</a>
-            </div>
-
-            <!-- Users -->
-            <div class="menu-item" onclick="toggleMenu('userMenu')">
-
-                <span>
-                    <i class="fa fa-users"></i>
-                    Employee
-                </span>
-
-                <i class="fa fa-angle-down"></i>
-
-            </div>
-
-            <div class="submenu" id="userMenu">
-                <a href="~/EmployeeRegistration/AllEmployee">All Employee</a>
-                <a href="~/EmployeeRegistration/AddEmployee">Add Employee</a>
-            </div>
-
-            <!-- Settings -->
-            <div class="menu-item" onclick="toggleMenu('settingMenu')">
-
-                <span>
-                    <i class="fa fa-gear"></i>
-                    Settings
-                </span>
-
-                <i class="fa fa-angle-down"></i>
-
-            </div>
-
-            <div class="submenu" id="settingMenu">
-                <a href="~/UserManagement/UserPermission">User Menu Permission</a>
-                <a href="#">Security</a>
-                <a href="#">Notifications</a>
-            </div>
+            <div id="dynamicMenuContainer"></div>
 
         </div>
 
@@ -409,21 +357,7 @@
    
     @RenderSection("Scripts", required: false);
 
-@*     <script>
 
-        function toggleMenu(menuId) {
-
-            var submenu = document.getElementById(menuId);
-
-            if (submenu.style.display === "block") {
-                submenu.style.display = "none";
-            }
-            else {
-                submenu.style.display = "block";
-            }
-        }
-
-    </script> *@
 
 </body>
 </html>

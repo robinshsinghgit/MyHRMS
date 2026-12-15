@@ -1,7 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using MyAppBusiness.DTOs;
-using MyAppBusiness.DTOs.RequestModel;
-using MyAppBusiness.DTOs.ResponseModel;
+using ModelClassLibrary.RequestModelDTOs;
+using ModelClassLibrary.ResponseModelDTOs;
 using MyAppBusiness.Interfaces;
 using MyAppData.Context;
 using MyAppData.Entities;

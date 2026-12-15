@@ -1,7 +1,9 @@
-﻿using MyAppBusiness.DTOs;
+﻿
+using ModelClassLibrary.RequestModelDTOs;
 using MyAppBusiness.Interfaces;
 using MyAppData.Context;
 using MyAppData.Entities;
+using RepositoriesClassLibrary.RepositoriesInterface;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,9 +16,18 @@ namespace MyAppBusiness.Services
     public class MasterBusinessServices: IMasterBusinessServices
     {
         private readonly AppDbContext _context;
-        public MasterBusinessServices(AppDbContext context)
+        private readonly IStateRepositories _stateRepositories;
+        private readonly IDepartmentRepositories _departmentRepositories;
+        private readonly ICountryRepositories _countryRepositories;
+        private readonly IDesignationRepositories _designationRepositories;
+        public MasterBusinessServices(AppDbContext context, IStateRepositories stateRepositories, IDepartmentRepositories departmentRepositories, ICountryRepositories countryRepositories, 
+            IDesignationRepositories designationRepositories)
         {
             _context = context;
+            _stateRepositories = stateRepositories;
+            _departmentRepositories = departmentRepositories;
+            _countryRepositories = countryRepositories;
+            _designationRepositories=designationRepositories;
         }
 
         public AddUpdateDeleteResponse GetCountryList()
@@ -24,7 +35,7 @@ namespace MyAppBusiness.Services
             AddUpdateDeleteResponse objRes = new AddUpdateDeleteResponse();
             try
             {
-                var CountryList = _context.Countries.ToList();
+                var CountryList = _countryRepositories.GetAllCountries();
                 objRes.Status = true;
                 objRes.Message = "Data Found!!!";
                 objRes.Data = CountryList;
@@ -40,7 +51,7 @@ namespace MyAppBusiness.Services
             AddUpdateDeleteResponse objRes=new AddUpdateDeleteResponse();
             try
             {
-                var DepartmentList= _context.MstDepartments.Where(x=>x.Status==1).ToList();
+                var DepartmentList= _departmentRepositories.GetAllDepartment();
                 objRes.Status = true;
                 objRes.Message = "Data Found!!!";
                 objRes.Data = DepartmentList;
@@ -57,7 +68,7 @@ namespace MyAppBusiness.Services
             AddUpdateDeleteResponse objRes = new AddUpdateDeleteResponse();
             try
             {
-                var DepartmentList = _context.MstDesignations.Where(x => x.Status == 1 && x.DeptId==DepartId).ToList();
+                var DepartmentList = _designationRepositories.GetDesignationByDepartIds(DepartId);
                 objRes.Status = true;
                 objRes.Message = "Data Found!!!";
                 objRes.Data = DepartmentList;
@@ -73,7 +84,7 @@ namespace MyAppBusiness.Services
             AddUpdateDeleteResponse objRes = new AddUpdateDeleteResponse();
             try
             {
-                var StateList = _context.States.Where(x=>x.CountryId==CId && x.IsActive==true).ToList();
+                var StateList = _stateRepositories.GetStateByCountryId(CId);
                 objRes.Status = true;
                 objRes.Message = "Data Found!!!";
                 objRes.Data = StateList;
@@ -89,7 +100,7 @@ namespace MyAppBusiness.Services
             AddUpdateDeleteResponse objRes = new AddUpdateDeleteResponse();
             try
             {
-                var CityList = _context.Cities.Where(x => x.StateId == SId && x.IsActive == true).ToList();
+                var CityList = _stateRepositories.GetStateByIds(SId);
                 objRes.Status = true;
                 objRes.Message = "Data Found!!!";
                 objRes.Data = CityList;

@@ -3,12 +3,12 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
-using MyAppBusiness.DTOs;
-using MyAppBusiness.DTOs.RequestModel;
-using MyAppBusiness.DTOs.ResponseModel;
+using ModelClassLibrary.RequestModelDTOs;
+using ModelClassLibrary.ResponseModelDTOs;
 using MyAppBusiness.Interfaces;
 using MyAppData.Context;
 using MyAppData.Entities;
+using RepositoriesClassLibrary.RepositoriesInterface;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -18,6 +18,7 @@ using System.Security.Claims;
 using System.Security.Cryptography;
 using System.Text;
 using System.Threading.Tasks;
+using UnitOfWorkClassLibrary.UnitOfWorkInterface;
 
 
 namespace MyAppBusiness.Services
@@ -28,13 +29,18 @@ namespace MyAppBusiness.Services
         private readonly IUtilityServices _utilityServices;
         private readonly IConfiguration _configuration;
         private readonly IHttpContextAccessor _httpContextAccessor;
+        private readonly IEmployeeRegistrationRepositories _employeeRegistrationReposetory;
+        private readonly IUnitOfWork _unitofwork;
 
-        public EmployeeRegistrationService(AppDbContext context, IUtilityServices utilityServices, IConfiguration configuration, IHttpContextAccessor httpContextAccessor)
+        public EmployeeRegistrationService(AppDbContext context, IUtilityServices utilityServices, IConfiguration configuration, IHttpContextAccessor httpContextAccessor,
+            IEmployeeRegistrationRepositories employeeRegistrationReposetory, IUnitOfWork unitofwork)
         {
             _context = context;
             _utilityServices = utilityServices;
             _configuration = configuration;
             _httpContextAccessor = httpContextAccessor;
+            _employeeRegistrationReposetory = employeeRegistrationReposetory;
+            _unitofwork = unitofwork;
         }
 
         public AddUpdateDeleteResponse UpdateEmployeeByEmployeeId(EmployeeRegistrationUpdateRequestDTOs objreq)
@@ -43,7 +49,7 @@ namespace MyAppBusiness.Services
 
             try
             {
-                var employee = _context.EmployeeRegistrations.FirstOrDefault(x => x.EmployeeId == objreq.EmployeeId);
+                var employee = _employeeRegistrationReposetory.GetEmployeeByEmpIds(objreq.EmployeeId);
 
                 if (employee == null)
                 {
@@ -82,9 +88,9 @@ namespace MyAppBusiness.Services
                 employee.PostalCode = objreq.PostalCode;
                 employee.UpdatedAt = DateTime.Now;
 
-                _context.EmployeeRegistrations.Update(employee);
+                _employeeRegistrationReposetory.Update(employee);
 
-                int result = _context.SaveChanges();
+                int result = _unitofwork.Complete();
 
                 objres.Status = result > 0;
                 objres.Message = result > 0
@@ -99,7 +105,6 @@ namespace MyAppBusiness.Services
 
             return objres;
         }
-
         public AddUpdateDeleteResponse GetEmployee(AllEmployeeRequestDTOs objreq)
         {
             AddUpdateDeleteResponse objres = new AddUpdateDeleteResponse();
@@ -240,10 +245,21 @@ namespace MyAppBusiness.Services
                 objT.PhoneNumber = objReq.MobileNumber;
                 objT.PostalCode = objReq.PostalCode;
                 objT.ProfileImage = imagePath;
-                _context.EmployeeRegistrations.Add(objT);
-                _context.SaveChanges();
-
-                return objres;
+                _employeeRegistrationReposetory.Add(objT);
+                int i=_unitofwork.Complete();
+                if(i>0)
+                {
+                    objres.Status = true;
+                    objres.Message = "Data Inserted!!!";
+                    return objres;
+                }
+                else
+                {
+                    objres.Status = false;
+                    objres.Message = "Internal server Error";
+                    return objres;
+                }
+                    return objres;
             }
             catch (Exception ex)
             {
@@ -259,15 +275,7 @@ namespace MyAppBusiness.Services
             try
             {
 
-                var EmpDetail = _context.EmployeeRegistrations.Where(x => x.EmployeeId == EID).FirstOrDefault();
-                //objEmpRes.FirstName = EmpDetail.FirstName;
-                //objEmpRes.LastName = EmpDetail.LastName;
-                //objEmpRes.Gender = EmpDetail.Gender;
-                //objEmpRes.AddressLine1 = EmpDetail.AddressLine1;
-                //objEmpRes.AddressLine2 = EmpDetail.AddressLine2;
-                //objEmpRes.PhoneNumber = EmpDetail.PhoneNumber;
-                //objEmpRes.Email = EmpDetail.Email;
-                //objEmpRes.Salary = EmpDetail.Salary;
+                var EmpDetail = _employeeRegistrationReposetory.GetEmployeeByEmpIds(EID);
                 if (EmpDetail != null)
                 {
                     objres.Status=true;
@@ -297,7 +305,7 @@ namespace MyAppBusiness.Services
                 var email = user?.FindFirst(ClaimTypes.Email)?.Value;
                 var role = user?.FindFirst(ClaimTypes.Role)?.Value;
 
-                var EmpDetail = _context.EmployeeRegistrations.Where(x => x.IsActive == true).ToList();
+                var EmpDetail = _employeeRegistrationReposetory.GetAllEmployee().ToList();
                 var MainMenuList=_context.MstMainMenus.Where(x => x.IsActive==true).OrderBy(x=>x.DisplayOrder).ToList();
                 var MenuList=_context.MstMenus.Where(x => x.IsActive==true).OrderBy(x => x.DisplayOrder).ToList();
 

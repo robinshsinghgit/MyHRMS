@@ -2,6 +2,7 @@
 
 $(document).ready(function () {
     LoadLayOutData();
+    LoadMenuData();
     $('.user-profile').click(function (e) {
 
         e.stopPropagation();
@@ -54,23 +55,66 @@ function LoadLayOutData() {
         }
     );
 }
-//function LoadLayOutData() {
+function LoadMenuData() {
 
-//    debugger;
+    GetAjaxCall(
+        'User/MenuList',
+        function (response) {
+            debugger;
+            if (response.status === true) {
 
-//    GetAjaxCall(
+                BindMenus(
+                    response.data.mainMenuList,
+                    response.data.menuList
+                );
 
-//        'User/GetdataLayout',
+            }
 
-//        function (response) {
+        },
+        function () {
+            alert("Failed");
+        }
+    );
+}
+function BindMenus(mainMenus, menus) {
 
-//            debugger;
-//            response.data.userImage;
-//        },
+    let html = '';
 
-//        function () {
+    $.each(mainMenus, function (index, mainMenu) {
 
-//            alert("Failed to load country");
-//        }
-//    );
-//}
+        let submenuId = "menu_" + mainMenu.mainMenuId;
+
+        html += `
+            <div class="menu-item"
+                 onclick="toggleMenu('${submenuId}')">
+
+                <span>
+                    <i class="fa ${mainMenu.mainMenuIcon}"></i>
+                    ${mainMenu.mainMenuName}
+                </span>
+
+                <i class="fa fa-angle-down"></i>
+
+            </div>
+
+            <div class="submenu" id="${submenuId}">
+        `;
+
+        let childMenus = menus.filter(x =>
+            x.mainMenuId == mainMenu.mainMenuId
+        );
+
+        $.each(childMenus, function (i, menu) {
+
+            html += `
+                <a href="${menu.menuURL}">
+                    ${menu.menuName}
+                </a>
+            `;
+        });
+
+        html += `</div>`;
+    });
+
+    $("#dynamicMenuContainer").html(html);
+}

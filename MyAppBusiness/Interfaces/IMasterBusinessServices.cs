@@ -1,9 +1,6 @@
-﻿using MyAppBusiness.DTOs;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿
+
+using ModelClassLibrary.RequestModelDTOs;
 
 namespace MyAppBusiness.Interfaces
 {

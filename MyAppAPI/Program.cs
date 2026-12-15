@@ -3,11 +3,14 @@ using Microsoft.EntityFrameworkCore;
 using MyAppBusiness.Interfaces;
 using MyAppBusiness.Services;
 using MyAppData.Context;
-
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
+using RepositoriesClassLibrary.RepositoriesInterface;
+using RepositoriesClassLibrary.Repositories;
+using UnitOfWorkClassLibrary.UnitOfWorkInterface;
+using UnitOfWorkClassLibrary.UnitOfWork;
 
 
 
@@ -66,6 +69,12 @@ builder.Services.AddScoped<IMasterBusinessServices, MasterBusinessServices>();
 builder.Services.AddScoped<IUserServices,UserServices>();
 builder.Services.AddScoped<IUtilityServices, UtilityServices>();
 builder.Services.AddScoped<IUserPermissionServices, UserPermissionServices>();
+builder.Services.AddScoped<IStateRepositories,StateRepositories>();
+builder.Services.AddScoped<IDepartmentRepositories ,DepartmentRepositories>();
+builder.Services.AddScoped<ICountryRepositories, CountryRepositories>();
+builder.Services.AddScoped<IDesignationRepositories, DesignationRepositories>();
+builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
+builder.Services.AddScoped<IEmployeeRegistrationRepositories, EmployeeRegistrationRepositories>();
 
 builder.Services.AddCors(options =>
 {
@@ -77,6 +86,16 @@ builder.Services.AddCors(options =>
                   .AllowAnyMethod();
         });
 });
+
+//builder.Services.AddCors(options =>
+//{
+//    options.AddPolicy("AllowAngular", policy =>
+//    {
+//        policy.WithOrigins("http://localhost:4200")
+//              .AllowAnyHeader()
+//              .AllowAnyMethod();
+//    });
+//});
 
 
 //builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -150,6 +169,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseCors("AllowMyApp");
+//app.UseCors("AllowAngular");
 
 app.UseAuthentication();
 

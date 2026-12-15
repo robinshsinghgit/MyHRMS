@@ -2,9 +2,8 @@
 using Microsoft.AspNetCore.Identity.Data;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using MyAppBusiness.DTOs;
-using MyAppBusiness.DTOs.RequestModel;
-using MyAppBusiness.DTOs.ResponseModel;
+using ModelClassLibrary.RequestModelDTOs;
+using ModelClassLibrary.ResponseModelDTOs;
 using MyAppBusiness.Interfaces;
 using MyAppData.Context;
 using System;
@@ -224,6 +223,68 @@ namespace MyAppBusiness.Services
                 objRes.Message = "Data Found !!!";
             }
             return objRes;
+        }
+        public AddUpdateDeleteResponse MenuList(LayoutDetailRequestDTOs objreq)
+        {
+            var response = new AddUpdateDeleteResponse();
+            var data = new LayoutMenuDetailResponseDTOs();
+
+            if (objreq == null || string.IsNullOrWhiteSpace(objreq.UserId))
+            {
+                response.Status = false;
+                response.Message = "Invalid Request";
+                return response;
+            }
+
+            var user = _context.EmployeeRegistrations.FirstOrDefault(x => x.Username == objreq.UserId);
+
+            if (user == null)
+            {
+                response.Status = false;
+                response.Message = "User Not Found";
+                return response;
+            }
+
+            var permissions = _context.UserMenuPermissions.Where(x => x.UserId == user.EmployeeId).ToList();
+
+            if (!permissions.Any())
+            {
+                response.Status = false;
+                response.Message = "No Menu Permission Found";
+                return response;
+            }
+
+            var mainMenuIds = permissions.Where(x => x.MainMenuId != null).Select(x => x.MainMenuId).Distinct().ToList();
+
+            var menuIds = permissions.Where(x => x.MenuId != null).Select(x => x.MenuId).Distinct().ToList();
+
+            var mainMenus = _context.MstMainMenus.Where(x => mainMenuIds.Contains(x.MainMenuId)).ToList();
+
+            var menus = _context.MstMenus.Where(x => menuIds.Contains(x.MenuId)).ToList();
+
+            data.MainMenuList = mainMenus.Select(x => new MainMenuDetailResponseDTOs
+            {
+                MainMenuId = x.MainMenuId,
+                MainMenuName = x.MenuName,
+                MainMenuURL = x.MenuUrl,
+                MainMenuIcon = x.Icon,
+                DisplayOrder = x.DisplayOrder
+            }).OrderBy(x => x.DisplayOrder).ToList();
+
+            data.MenuList = menus.Select(x => new MenuDetailResponseDTOs
+            {
+                MenuId = x.MenuId,
+                MenuName = x.SubMenuName,
+                MenuURL = x.MenuUrl,
+                MainMenuId = x.MainMenuId,
+                DisplayOrder = x.DisplayOrder
+            }).OrderBy(x => x.DisplayOrder).ToList();
+
+            response.Status = true;
+            response.Message = "Data Found";
+            response.Data = data;
+
+            return response;
         }
     }
 }

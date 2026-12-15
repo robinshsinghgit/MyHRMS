@@ -1,5 +1,5 @@
-﻿using MyAppBusiness.DTOs;
-using MyAppBusiness.DTOs.RequestModel;
+﻿
+using ModelClassLibrary.RequestModelDTOs;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,5 +12,6 @@ namespace MyAppBusiness.Interfaces
     {
         AddUpdateDeleteResponse Login(LoginRequestModelDTOs objreq);
         AddUpdateDeleteResponse LayoutDetail(LayoutDetailRequestDTOs objreq);
+        AddUpdateDeleteResponse MenuList(LayoutDetailRequestDTOs objreq);
     }
 }

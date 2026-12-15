@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MyAppBusiness.DTOs;
-using MyAppBusiness.DTOs.RequestModel;
+using ModelClassLibrary.RequestModelDTOs;
 using MyAppBusiness.Interfaces;
 
 namespace MyAppAPI.Controllers

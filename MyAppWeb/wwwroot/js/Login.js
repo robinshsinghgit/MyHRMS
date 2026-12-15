@@ -59,7 +59,7 @@
 
                 if (response.status === true) {
                     debugger;
-                    alert(response.message);
+                    //alert(response.message);
                     //localStorage.setItem(
                     //    "token",
                     //    response.data.token
